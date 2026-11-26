@@ -490,11 +490,274 @@ ul li::marker {
 }
 
 
+/*==================================================
+	レスポンシブ対応(ここから下を追記)
+==================================================*/
+
+/*ハンバーガーボタン(PCでは非表示)*/
+.hamburger {
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 6px;
+	width: 44px;
+	height: 44px;
+	padding: 10px;
+	border: none;
+	background: none;
+	cursor: pointer;
+}
+
+.hamburger span {
+	display: block;
+	width: 100%;
+	height: 2px;
+	background-color: #1E293B;
+	transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/*開いたときは「×」に変わる*/
+.is-open .hamburger span:nth-child(1) {
+	transform: translateY(8px) rotate(45deg);
+}
+
+.is-open .hamburger span:nth-child(2) {
+	opacity: 0;
+}
+
+.is-open .hamburger span:nth-child(3) {
+	transform: translateY(-8px) rotate(-45deg);
+}
 
 
+/*タブレット・スマホ(1024px以下)*/
+@media (max-width: 1024px) {
+
+	/*ヘッダー*/
+	.header {
+		align-items: center;
+		gap: 15px;
+		padding: 5px 30px;
+	}
+
+	.hamburger {
+		display: flex;
+		flex-shrink: 0;
+	}
+
+	/*ナビゲーション(ハンバーガーを押すとヘッダーの下に開く)*/
+	.header-container .bg-gray {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+	}
+
+	.header-container.is-open .bg-gray {
+		display: block;
+	}
+
+	.nav ul {
+		flex-direction: column;
+		padding: 0;
+		font-size: 16px;
+	}
+
+	.nav li {
+		padding: 0;
+		text-align: center;
+		border-left: none;
+		border-bottom: 1px solid rgba(0,0,0,0.1);
+	}
+
+	.nav a {
+		display: block;
+		padding: 16px 0;
+	}
+
+	.btn-border-r {
+		border-right: none;
+	}
+
+	/*コースのご案内(画像の大きさをそろえる)*/
+	.course-list {
+		padding: 23px 40px;
+		gap: 30px;
+	}
+
+	.course-item01,
+	.course-item02 {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.course-list img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	/*インフォメーション*/
+	.info-container {
+		padding: 50px 40px;
+		gap: 40px;
+	}
+
+	/*キャンペーン・無料体験相談*/
+	.free-container {
+		padding: 30px 40px 50px 40px;
+	}
+
+	.free-title {
+		font-size: 48px;
+	}
+
+	.free-item01 {
+		gap: 30px;
+	}
+
+	/*フッター(メニューは非表示、教室情報のみ)*/
+	.footer-item03,
+	.footer-item04 {
+		display: none;
+	}
+
+	.footer-item-container {
+		justify-content: center;
+		gap: 40px;
+	}
+
+	.footer-item02 {
+		margin-right: 0;
+	}
+
+}
 
 
+/*スマートフォン(768px以下)*/
+@media (max-width: 768px) {
 
+	/*ヘッダー*/
+	.header {
+		padding: 5px 15px;
+		gap: 10px;
+	}
 
+	.logo-l {
+		width: 42%;
+	}
 
+	.logo-r {
+		width: 36%;
+	}
 
+	/*メイン*/
+	.main-text {
+		padding: 40px 1em;
+	}
+
+	.main-text p {
+		font-size: 14px;
+		text-align: left;
+	}
+
+	/*コースのご案内*/
+	.course-container {
+		padding: 20px 0;
+	}
+
+	.course-list {
+		flex-direction: column;
+		align-items: center;
+		padding: 23px 20px;
+		gap: 40px;
+	}
+
+	.course-item01,
+	.course-item02 {
+		flex: none;
+		width: 100%;
+	}
+
+	.course-title {
+		font-size: 18px;
+	}
+
+	.course-text {
+		font-size: 14px;
+	}
+
+	/*インフォメーション*/
+	.info-container {
+		flex-direction: column;
+		align-items: center;
+		padding: 40px 20px;
+		gap: 40px;
+	}
+
+	.info-item01,
+	.info-item02,
+	.info-item03 {
+		text-align: center;
+	}
+
+	/*キャンペーン・無料体験相談*/
+	.free-container {
+		padding: 30px 20px 40px 20px;
+	}
+
+	.free-title {
+		font-size: 28px;
+	}
+
+	.free-item01 {
+		flex-direction: column;
+		gap: 30px;
+	}
+
+	.free img {
+		max-width: 100%;
+	}
+
+	.free-btn {
+		width: 100%;
+		max-width: 300px;
+		gap: 30px;
+	}
+
+	/*フッター*/
+	.footer {
+		padding: 30px 20px;
+	}
+
+	.footer-logo {
+		width: 80%;
+		padding: 0 0 30px 0;
+	}
+
+	.footer-item-container {
+		flex-direction: column;
+		align-items: center;
+		gap: 30px;
+	}
+
+	.footer-text-size {
+		font-size: 20px;
+	}
+
+	/*よくあるご質問(contact.html)*/
+	.faq-container {
+		padding: 20px 15px;
+		font-size: 14px;
+	}
+
+	.faq-container summary {
+		padding: 20px 10px;
+	}
+
+	.faq-answer {
+		padding: 0 10px 20px 10px;
+	}
+
+}
